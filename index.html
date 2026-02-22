@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unknown Boy Store | Official</title>
+    <style>
+        /* GENEL TEMA AYARLARI */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #111, #050505);
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ÜRÜN IZGARASI */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #0f0f0f;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .product-card:hover {
+            border-color: #00f2fe;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: #111;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .price {
+            color: #00f2fe;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* SABİT BUTONLAR (SAĞ ALT) */
+        .fixed-menu {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .btn-circle {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+
+        /* PARILDAYAN MARKET ARABASI */
+        .cart-neon {
+            background: #ff00cc;
+            color: white;
+            box-shadow: 0 0 20px #ff00cc;
+            animation: neonPulse 1.5s infinite;
+        }
+
+        @keyframes neonPulse {
+            0% { box-shadow: 0 0 5px #ff00cc; }
+            50% { box-shadow: 0 0 25px #ff00cc; }
+            100% { box-shadow: 0 0 5px #ff00cc; }
+        }
+
+        /* AI BOT BUTONU */
+        .ai-bot {
+            background: #3333ff;
+            color: white;
+            box-shadow: 0 5px 15px rgba(51, 51, 255, 0.4);
+        }
+
+        /* MESAJ KUTUSU */
+        #chat-box {
+            display: none;
+            position: fixed;
+            bottom: 115px;
+            right: 30px;
+            width: 280px;
+            background: #111;
+            border: 1px solid #3333ff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+            z-index: 10000;
+        }
+
+        .close-chat {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            color: #444;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>UNKNOWN BOY</h1>
+    <p>Dark Aesthetic & Premium Goods</p>
+</header>
+
+<div class="container">
+    <div class="product-grid">
+        
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://i.ibb.co/BH63dryn/Ekran-g-r-nt-s-2026-02-22-112616.jpg" alt="Happiness Bag">
+            </div>
+            <h3>Happiness Location Bag</h3>
+            <div class="price">22.00 $</div>
+            <p>Street Style Collection</p>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://i.ibb.co/PsnfpbqQ/Ekran-g-r-nt-s-2026-02-22-112452.jpg" alt="AK-47 Mousepad">
+            </div>
+            <h3>Tactical Mousepad</h3>
+            <div class="price">25.00 $</div>
+            <p>Minimalist AK-47 Design</p>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://i.ibb.co/0ywhTnKV/Ekran-g-r-nt-s-2026-02-22-112123.jpg" alt="Glitched Pillow">
+            </div>
+            <h3>Why Always Me Pillow</h3>
+            <div class="price">35.00 $</div>
+            <p>Glitched Aesthetic Edition</p>
+        </div>
+
+    </div>
+</div>
+
+<div id="chat-box">
+    <span class="close-chat" onclick="toggleChat()">✖</span>
+    <h4 style="color:#3333ff; margin-top:0;">Unknown Bot 🤖</h4>
+    <p style="font-size:14px; line-height:1.5;">Selam Unknown Boy! Tarzına uygun en iyi ürünleri Redbubble üzerinden güvenle satın alabilirsin.</p>
+    <button onclick="window.location.href='https://www.redbubble.com/people/unkown-boy/shop?asc=u'" style="background:#3333ff; color:white; border:none; padding:10px; border-radius:5px; width:100%; cursor:pointer; font-weight:bold;">Şimdi Keşfet</button>
+</div>
+
+<div class="fixed-menu">
+    <a href="https://www.redbubble.com/people/unkown-boy/shop?asc=u" target="_blank" class="btn-circle cart-neon" title="Mağazaya Git">🛒</a>
+    <div class="btn-circle ai-bot" onclick="toggleChat()" title="Destek">🤖</div>
+</div>
+
+<script>
+    function toggleChat() {
+        var chat = document.getElementById("chat-box");
+        chat.style.display = (chat.style.display === "block") ? "none" : "block";
+    }
+</script>
+
+<footer>
+    &copy; 2026 UNKNOWN BOY. DESIGNED BY AI.
+</footer>
+
+</body>
+</html>
